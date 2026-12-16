@@ -3,7 +3,7 @@
 
 # Core Django
 Django==5.1.4
-psycopg2-binary==2.9.9
+psycopg[binary]==3.3.10
 
 # Authentication & Security
 django-crispy-forms==2.3
