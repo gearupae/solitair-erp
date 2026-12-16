@@ -85,6 +85,13 @@ CSRF_TRUSTED_ORIGINS = config(
     cast=Csv(),
 )
 
+# Cloudflare terminates HTTPS. Nginx forwards the request over HTTP and sets
+# X-Forwarded-Proto. Trust that header so CSRF checks the https origin and
+# the session cookie is kept on the secure site.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
 # Estimates with scope-of-work can POST 100+ line rows (Django default limit is 1000 fields).
 DATA_UPLOAD_MAX_NUMBER_FIELDS = config('DATA_UPLOAD_MAX_NUMBER_FIELDS', default=20000, cast=int)
 # Camera / document uploads (nginx client_max_body_size must match or exceed this).
